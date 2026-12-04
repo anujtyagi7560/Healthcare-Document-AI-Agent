@@ -1,0 +1,16 @@
+# Core
+pymupdf>=1.24.3
+pydantic>=2.7
+langgraph>=1.0
+google-genai>=1.0
+streamlit>=1.50
+python-dotenv>=1.0
+pillow>=10.0
+numpy>=1.26
+
+# OCR (PaddleOCR 3.x needs the PaddlePaddle framework too)
+paddlepaddle>=3.0,<4
+paddleocr>=3.0,<4
+
+# Testing
+pytest>=8.0

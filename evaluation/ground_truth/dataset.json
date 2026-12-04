@@ -1,0 +1,170 @@
+{
+  "dataset_version": "v1",
+  "note": "Ground truth for the SYNTHETIC sample documents in sample_documents/. All data is fictional.",
+  "documents": [
+    {
+      "file": "case_a/A_medical_report.pdf",
+      "case": "case_a",
+      "category": "medical_report",
+      "fields": {
+        "patient_name": "Ananya Rao",
+        "patient_id": "PT-10045",
+        "date_of_birth": "14/02/1985",
+        "diagnosis": "Rheumatoid arthritis",
+        "symptoms": "Joint pain, morning stiffness, swelling in both wrists",
+        "medical_history": "Hypertension since 2018",
+        "previous_treatments": "Methotrexate 15 mg weekly for 6 months",
+        "physician_name": "Dr. Vikram Nair",
+        "report_date": "10/09/2026"
+      }
+    },
+    {
+      "file": "case_a/A_prescription.pdf",
+      "case": "case_a",
+      "category": "prescription",
+      "fields": {
+        "patient_name": "Ananya Rao",
+        "patient_id": "PT-10045",
+        "date_of_birth": null,
+        "medication_name": "Adalimumab",
+        "dosage": "40 mg",
+        "frequency": "Every 2 weeks",
+        "duration": "6 months",
+        "physician_name": "Dr. Vikram Nair",
+        "prescription_date": "12/09/2026"
+      }
+    },
+    {
+      "file": "case_a/A_insurance_card.pdf",
+      "case": "case_a",
+      "category": "insurance",
+      "fields": {
+        "patient_name": "Ananya Rao",
+        "patient_id": "PT-10045",
+        "date_of_birth": "14/02/1985",
+        "insurance_provider": "Sunrise Health Assurance",
+        "policy_number": "SHA-2291-7730",
+        "member_id": "MBR-558201",
+        "coverage_details": "Specialty drugs, 80% after deductible",
+        "policy_start_date": "01/01/2026",
+        "policy_end_date": "31/12/2026"
+      }
+    },
+    {
+      "file": "case_a/A_lab_report.png",
+      "case": "case_a",
+      "category": "lab_report",
+      "fields": {
+        "patient_name": "Ananya Rao",
+        "patient_id": "PT-10045",
+        "date_of_birth": null,
+        "test_name": "C-Reactive Protein",
+        "test_result": "18.4 mg/L",
+        "reference_range": "0.0 - 5.0 mg/L",
+        "test_date": "08/09/2026",
+        "laboratory_name": "Lakeside Diagnostics Lab"
+      }
+    },
+    {
+      "file": "case_b/B_medical_report.pdf",
+      "case": "case_b",
+      "category": "medical_report",
+      "fields": {
+        "patient_name": "John Smith",
+        "patient_id": null,
+        "date_of_birth": "03/07/1972",
+        "diagnosis": "Type 2 diabetes mellitus with poor glycaemic control",
+        "symptoms": "increased thirst, frequent urination and fatigue",
+        "medical_history": "Obesity, hyperlipidaemia",
+        "previous_treatments": "Metformin 1000 mg twice daily for 12 months",
+        "physician_name": "Dr. Meera Kapoor",
+        "report_date": "02/10/2026"
+      }
+    },
+    {
+      "file": "case_b/B_prescription.pdf",
+      "case": "case_b",
+      "category": "prescription",
+      "fields": {
+        "patient_name": "John Smith",
+        "patient_id": "PT-20871",
+        "date_of_birth": null,
+        "medication_name": "Semaglutide",
+        "dosage": null,
+        "frequency": "Once weekly",
+        "duration": "3 months",
+        "physician_name": "Dr. Meera Kapoor",
+        "prescription_date": "03/10/2026"
+      }
+    },
+    {
+      "file": "case_b/B_insurance.pdf",
+      "case": "case_b",
+      "category": "insurance",
+      "fields": {
+        "patient_name": "Jonathan Smith",
+        "patient_id": "PT-20871",
+        "date_of_birth": "03/07/1972",
+        "insurance_provider": "Northstar Mutual Insurance",
+        "policy_number": "NMI-4471-0098",
+        "member_id": "NM-993310",
+        "coverage_details": "Outpatient prescription drugs, prior authorization required",
+        "policy_start_date": "01/04/2026",
+        "policy_end_date": "31/03/2027"
+      }
+    },
+    {
+      "file": "case_b/B_lab_report.pdf",
+      "case": "case_b",
+      "category": "lab_report",
+      "fields": {
+        "patient_name": "John Smith",
+        "patient_id": "PT-20871",
+        "date_of_birth": null,
+        "test_name": "HbA1c",
+        "test_result": "8.9 %",
+        "reference_range": "4.0 - 5.6 %",
+        "test_date": "28/09/2026",
+        "laboratory_name": "Metro Path Laboratories"
+      }
+    },
+    {
+      "file": "case_c/C_lab_report_low_quality.jpg",
+      "case": "case_c",
+      "category": "lab_report",
+      "fields": {
+        "patient_name": "John Smith",
+        "patient_id": "PT-20871",
+        "date_of_birth": null,
+        "test_name": "Serum Creatinine",
+        "test_result": "1.1 mg/dL",
+        "reference_range": "0.7 - 1.3 mg/dL",
+        "test_date": "28/09/2026",
+        "laboratory_name": "Metro Path Laboratories"
+      }
+    }
+  ],
+  "cases": {
+    "case_a": {
+      "description": "Clean, complete case. No issues expected.",
+      "evaluate_case_level": true,
+      "expected_missing_fields": [],
+      "expected_missing_documents": [],
+      "expected_conflict_fields": []
+    },
+    "case_b": {
+      "description": "Missing patient ID on the medical report (optional field), missing dosage on the prescription (required), and a conflicting name on the insurance document.",
+      "evaluate_case_level": true,
+      "expected_missing_fields": [["B_prescription.pdf", "dosage"]],
+      "expected_missing_documents": [],
+      "expected_conflict_fields": ["patient_name"]
+    },
+    "case_c": {
+      "description": "Single low-quality image. Only document-level metrics are evaluated.",
+      "evaluate_case_level": false,
+      "expected_missing_fields": [],
+      "expected_missing_documents": [],
+      "expected_conflict_fields": []
+    }
+  }
+}
